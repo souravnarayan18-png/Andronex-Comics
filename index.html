@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d14">
+  <meta name="description" content="Andronex Comics — original stories, illustrated worlds, and independent comic releases.">
+  <title>Andronex Comics — Stories Beyond the Frame</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Andronex Comics home">
+      <span class="brand-mark">A<span>✦</span></span>
+      <span class="brand-name">ANDRONEX <b>COMICS</b></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#library" class="nav-link">Library</a>
+      <a href="#about" class="nav-link">About</a>
+    </nav>
+    <button class="menu-button" id="menuButton" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <a class="header-cta" href="#library">Explore stories <span>↗</span></a>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> INDEPENDENT STORIES. UNLIMITED WORLDS.</div>
+        <h1>Every frame<br>has a <em>story.</em></h1>
+        <p class="hero-description">Enter worlds built from imagination, conflict, and unforgettable characters. Welcome to Andronex Comics.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#library">Explore comics <span>→</span></a>
+          <a class="button button-quiet" href="#about">Our studio</a>
+        </div>
+        <div class="hero-note"><span class="note-line"></span> ORIGINAL UNIVERSES · MADE TO BE READ</div>
+      </div>
+      <div class="hero-art" aria-label="Featured comic artwork placeholder">
+        <div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div>
+        <div class="hero-art-card">
+          <div class="art-topline"><span>ANDRONEX ORIGINAL</span><span>ISSUE Nº 001</span></div>
+          <div class="art-silhouette"><div class="moon"></div><div class="figure-head"></div><div class="figure-body"></div></div>
+          <div class="art-bottom"><span>THE NEXT<br>CHAPTER</span><span class="art-star">✦</span></div>
+        </div>
+        <div class="floating-tag tag-top">A NEW UNIVERSE</div>
+        <div class="floating-tag tag-bottom">SCROLL TO EXPLORE ↓</div>
+      </div>
+    </section>
+
+    <section class="section library-section" id="library">
+      <div class="section-heading">
+        <div><div class="eyebrow">THE COLLECTION</div><h2>Stories worth <em>staying for.</em></h2></div>
+        <span class="section-count" id="comicCount">01 TITLE</span>
+      </div>
+      <div class="filter-row">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search comics..." aria-label="Search comics"></label>
+        <select id="statusFilter" aria-label="Filter by status"><option value="all">All releases</option><option value="ongoing">Ongoing</option><option value="complete">Completed</option></select>
+      </div>
+      <div class="comic-grid" id="comicGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>No stories match that search. Try another title.</div>
+    </section>
+
+    <section class="studio-strip" id="about">
+      <div class="studio-symbol">A<span>✦</span></div>
+      <div class="studio-copy"><div class="eyebrow">ABOUT THE STUDIO</div><h2>Building worlds.<br><em>Shaping stories.</em></h2><p>Andronex Comics is an independent publishing space for original characters, bold ideas, and stories that deserve to be seen.</p></div>
+      <div class="studio-side"><span class="side-label">OUR PRINCIPLE</span><strong>Imagine.<br>Create.<br>Publish.</strong><span class="side-line"></span></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="#home"><span class="brand-mark">A<span>✦</span></span><span class="brand-name">ANDRONEX <b>COMICS</b></span></a><span>© <span id="year"></span> Andronex Studio. All stories reserved.</span><a href="#home">Back to top ↑</a></footer>
+
+  <dialog class="comic-dialog" id="comicDialog">
+    <button class="dialog-close" id="dialogClose" aria-label="Close details">×</button>
+    <div class="dialog-layout">
+      <div class="dialog-cover" id="dialogCover"></div>
+      <div class="dialog-info"><div class="eyebrow">ANDRONEX ORIGINAL</div><h2 id="dialogTitle"></h2><p id="dialogDescription"></p><div class="dialog-meta" id="dialogMeta"></div><h3>Chapters</h3><div class="chapter-list" id="chapterList"></div></div>
+    </div>
+  </dialog>
+
+  <section class="reader" id="reader" hidden>
+    <header class="reader-header">
+      <button class="reader-back" id="readerBack">← Library</button>
+      <div class="reader-heading"><strong id="readerComicTitle">Comic title</strong><span id="readerChapterTitle">Chapter 01</span></div>
+      <div class="reader-controls"><button id="readerModeImages" class="mode-button active">Pages</button><button id="readerModePdf" class="mode-button">PDF</button></div>
+    </header>
+    <div class="reader-toolbar"><button id="prevChapter">← Previous</button><span id="readerProgress">Chapter 1</span><button id="nextChapter">Next →</button></div>
+    <div class="reader-content" id="readerContent"></div>
+    <div class="reader-bottom"><button id="bottomPrev">← Previous chapter</button><button id="bottomNext" class="button-primary">Next chapter →</button></div>
+  </section>
+
+  <script src="comics.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
