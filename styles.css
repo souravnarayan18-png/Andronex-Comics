@@ -11,118 +11,53 @@
 @media(max-width:760px){.site-header{height:66px;padding:0 17px}.desktop-nav{display:none;position:absolute;top:65px;left:0;right:0;background:#111622;padding:18px 22px;z-index:5;border-bottom:1px solid var(--line)}.desktop-nav.open{display:flex;flex-direction:column;gap:18px}.menu-button{display:block}.header-cta{padding:10px 12px;font-size:10px}.hero{grid-template-columns:1fr;padding:62px 22px 48px;gap:5px}.hero-art{height:340px;margin-top:5px}.hero-art-card{height:300px;width:300px}.hero-note{margin-top:35px}.library-section{padding:55px 18px 70px}.comic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.comic-cover{height:180px}.card-body{padding:13px}.card-body h3{font-size:15px}.card-body p{font-size:10px}.studio-strip{margin:0 18px 55px;padding:30px 24px;grid-template-columns:60px 1fr;gap:18px}.studio-symbol{width:55px;height:55px;font-size:34px;border-radius:14px}.studio-copy h2{font-size:29px}.studio-side{grid-column:2;border-left:0;border-top:1px solid #34364b;padding:17px 0 0}.studio-side strong{font-size:18px}.site-footer{padding:22px 18px;gap:15px;flex-wrap:wrap}.site-footer>span{order:3;width:100%}.dialog-layout{grid-template-columns:110px 1fr;gap:17px}.dialog-cover{min-height:170px;font-size:22px}.dialog-info h2{font-size:23px}.comic-dialog{padding:18px}.reader-header{padding:0 12px;height:64px}.reader-back{padding:8px;font-size:10px}.reader-heading strong{font-size:11px}.reader-heading span{font-size:9px}.reader-controls{gap:3px}.mode-button{padding:8px;font-size:9px}.reader-placeholder{min-height:360px}}
 @media(max-width:420px){.comic-grid{grid-template-columns:1fr}.comic-cover{height:210px}.section-heading h2{font-size:30px}.section-count{font-size:8px}.header-cta{display:none}.hero h1{font-size:58px}.dialog-layout{grid-template-columns:1fr}.dialog-cover{min-height:130px}}
 
-/* ANDRONEX COMICS — MOBILE READER FIX */
-.reader {
-  width: 100%;
-  max-width: none;
-  min-width: 0;
-  margin: 0;
-}
 
-.reader-header {
-  width: 100%;
-  min-width: 0;
-}
-
-.reader-toolbar,
-.reader-content,
-.reader-bottom {
-  width: 100%;
-  max-width: 850px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.reader-content {
-  padding-left: 12px;
-  padding-right: 12px;
-}
-
-.reader-page {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  height: auto;
-  object-fit: contain;
-}
-
-@media (max-width: 600px) {
-  .reader-header {
-    padding: 0 9px;
-    gap: 7px;
-  }
-
-  .reader-heading {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .reader-heading strong,
-  .reader-heading span {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .reader-content {
-    padding: 0 8px 30px;
-  }
-
-  .reader-toolbar {
-    padding: 0 8px;
-    gap: 8px;
-  }
-
-  .reader-bottom {
-    flex-wrap: wrap;
-    padding-bottom: 35px;
-  }
-}
-
-/* =================================
-   ANDRONEX COMICS - MOBILE REPAIR
-================================= */
+/* ANDRONEX COMICS — RESPONSIVE LAYOUT REPAIR */
 
 html,
 body {
   width: 100%;
+  max-width: 100%;
   min-width: 0;
   margin: 0;
-  overflow-x: clip;
 }
 
-body,
+body {
+  overflow-x: hidden;
+}
+
 main,
+#home,
 .site-header,
 .site-footer,
 .reader {
-  max-width: none;
+  width: 100% !important;
+  max-width: 100% !important;
   min-width: 0;
-}
-
-main,
-.site-header,
-.site-footer,
-.reader {
-  width: 100%;
 }
 
 .hero,
-.library-section,
-.studio-strip {
+.library-section {
   width: 100%;
   max-width: 1160px;
   margin-left: auto;
   margin-right: auto;
 }
 
+.studio-strip {
+  width: calc(100% - 40px);
+  max-width: 1160px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .comic-grid {
-  width: 100%;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .reader {
-  width: 100%;
   min-height: 100vh;
 }
 
@@ -131,8 +66,8 @@ main,
   padding: 0 16px;
 }
 
-.reader-content,
-.reader-toolbar {
+.reader-toolbar,
+.reader-content {
   width: 100%;
   max-width: 850px;
   margin-left: auto;
@@ -152,6 +87,12 @@ main,
   margin: 0 auto 14px;
 }
 
+@media (max-width: 760px) {
+  .comic-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 600px) {
   .comic-grid {
     grid-template-columns: 1fr;
@@ -162,8 +103,18 @@ main,
     height: 230px;
   }
 
-  .card-body {
-    padding: 17px;
+  .library-section {
+    padding: 45px 16px 65px;
+  }
+
+  .hero {
+    padding: 45px 18px;
+  }
+
+  .studio-strip {
+    width: calc(100% - 32px);
+    grid-template-columns: 1fr;
+    padding: 25px;
   }
 
   .reader-header {
@@ -172,11 +123,12 @@ main,
   }
 
   .reader-heading {
-    min-width: 0;
     flex: 1;
+    min-width: 0;
   }
 
-  .reader-heading strong {
+  .reader-heading strong,
+  .reader-heading span {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -186,18 +138,12 @@ main,
     padding: 0 8px 35px;
   }
 
-  .studio-strip {
-    margin-left: 12px;
-    margin-right: 12px;
-    width: calc(100% - 24px);
-  }
-
   .filter-row {
     flex-wrap: wrap;
   }
 
   .search-box {
-    min-width: 0;
     max-width: none;
+    min-width: 0;
   }
 }
