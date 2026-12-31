@@ -1207,3 +1207,28 @@ h2 em {
     min-width: 0;
   }
 }
+html,
+body {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+main,
+.site-header,
+.site-footer,
+.reader {
+  width: 100% !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+.hero,
+.library-section {
+  width: 100% !important;
+  max-width: 1160px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
